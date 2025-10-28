@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Rohan Chand</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");</script>
+</head>
+<body>
+  <section class="fade-in contact-section">
+    <h1 class="section-title">Contact Me</h1>
+    <p><strong>Name:</strong> Rohan Chand</p>
+    <p><strong>Email:</strong> <a href="mailto:dikshaj569@gmail.com">rohanchandrajwar@gmail.com</a></p>
+    <p><strong>Phone:</strong> +91-9997072718</p>
+    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rohan-chand-52b75425b/" target="_blank">linkedin.com/in/rohan-chand</a></p>
+    <p><strong>GitHub:</strong> <a href="https://github.com/rohanchandrajwar" target="_blank">github.com/rohanchandrajwar</a></p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="index.html"><i class="fas fa-user"></i></a>
+      <a href="education.html"><i class="fas fa-graduation-cap"></i></a>
+      <a href="projects.html"><i class="fas fa-code"></i></a>
+      <a href="contact.html" class="active"><i class="fas fa-envelope"></i></a>
+      <a href="#" id="toggleTheme"><i class="fas fa-moon"></i></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("toggleTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+  </script>
+</body>
+</html>

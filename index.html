@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Rohan Chand</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</head>
+<body>
+
+  <section class="about fade-in">
+    <div class="profile">
+      <img src="image.jpg" alt="Rohan Chand" class="profile-pic" />
+      <div class="info">
+        <h1>Rohan Chand</h1>
+        <p>B.Tech CSE | Graphic Era Hill University</p>
+        <p>📧 rohanchandrajwar@gmail.com | 📞 +91-9997072718</p>
+        <p>💻 <a href="https://github.com/rohanchandrajwar" target="_blank">GitHub</a> |
+           🔗 <a href="https://www.linkedin.com/in/rohan-chand-52b75425b/" target="_blank">LinkedIn</a></p>
+      </div>
+    </div>
+
+    <div class="bio">
+      <h2>About Me</h2>
+      <p>I’m a passionate and enthusiastic Computer Science student from Pithoragarh, Uttarakhand. I love working on real-world problems using programming and modern technologies like Python, C++, and machine learning. I enjoy participating in hackathons and coding competitions.</p>
+
+      <h2>Technical Skills</h2>
+      <ul class="tags">
+        <li>Python</li><li>C++</li><li>Java</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+        <li>React.js</li><li>Express.js</li><li>Git</li><li>Linux</li><li>GCP</li>
+      </ul>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>Google Cloud - google</li>
+        <li>Web Development – Udemy</li>
+      </ul>
+
+      <h2>Achievements</h2>
+      <ul>
+        <li>Participated in India’s largest AWS JAM (Uttarakhand)</li>
+        <li>Hackathon & online coding competitions (LeetCode, GFG)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="index.html" class="active"><i class="fas fa-user"></i></a>
+      <a href="education.html"><i class="fas fa-graduation-cap"></i></a>
+      <a href="projects.html"><i class="fas fa-code"></i></a>
+      <a href="contact.html"><i class="fas fa-envelope"></i></a>
+      <a href="#" id="toggleTheme"><i class="fas fa-moon"></i></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("toggleTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+  </script>
+</body>
+</html>

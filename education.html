@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Education | Rohan Chand</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");</script>
+</head>
+<body>
+  <section class="fade-in">
+    <h1 class="section-title">Education</h1>
+
+    <div class="project-block" style="--accent:#b5d3ff">
+      <h2>Graphic Era Hill University</h2>
+      <h4>2022 – 2026 | Dehradun, Uttarakhand</h4>
+      <p>B.Tech - Computer Science and Engineering | CGPA: 7.7</p>
+    </div>
+
+    <div class="project-block" style="--accent:#ffd2a6">
+      <h2>Mallikarjun School</h2>
+      <h4>2021 – 2022 | Pithoragarh, Uttarakhand</h4>
+      <p>Intermediate – 61%</p>
+    </div>
+
+    <div class="project-block" style="--accent:#ffc5f0">
+      <h2>Mallikarjun School</h2>
+      <h4>20019 – 2020 | Pithoragarh, Uttarakhand</h4>
+      <p>High School – 66%</p>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="index.html"><i class="fas fa-user"></i></a>
+      <a href="education.html" class="active"><i class="fas fa-graduation-cap"></i></a>
+      <a href="projects.html"><i class="fas fa-code"></i></a>
+      <a href="contact.html"><i class="fas fa-envelope"></i></a>
+      <a href="#" id="toggleTheme"><i class="fas fa-moon"></i></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("toggleTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+  </script>
+</body>
+</html>

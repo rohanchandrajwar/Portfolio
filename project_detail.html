@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Details | Rohan Chand</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</head>
+<body>
+
+  <section class="project-detail fade-in">
+    <h1 id="title">Loading...</h1>
+    <h3 id="timeline"></h3>
+    <p><strong>Tech Stack:</strong> <span id="tech"></span></p>
+
+    <h2>Description</h2>
+    <p id="desc"></p>
+
+    <h2>Key Features</h2>
+    <ul id="features"></ul>
+
+    <h2>Challenges Solved</h2>
+    <p id="challenges"></p>
+
+    <h2>My Contribution</h2>
+    <p id="contribution"></p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="index.html"><i class="fas fa-user"></i></a>
+      <a href="education.html"><i class="fas fa-graduation-cap"></i></a>
+      <a href="projects.html"><i class="fas fa-code"></i></a>
+      <a href="contact.html"><i class="fas fa-envelope"></i></a>
+      <a href="#" id="toggleTheme"><i class="fas fa-moon"></i></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("toggleTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+
+    const projects = {
+      salt: {
+        title: "Salt Segmentation",
+        timeline: "📅 Dec 2024",
+        tech: "Python, U-Net, Scikit-learn",
+        desc: "Tool to identify salt deposits in seismic imaging using pixel-wise classification.",
+        features: ["Seismic analysis", "Edge detection", "Noise reduction"],
+        challenges: "Segmentation accuracy with noisy inputs.",
+        contribution: "Developed U-Net model and post-processing filter."
+      },
+      realestate: {
+        title: "Real Estate Search",
+        timeline: "📅 Aug 2024",
+        tech: "Python, Data Mining",
+        desc: "Property search engine filtering listings based on user preferences.",
+        features: ["User filters", "Clustering recommendations", "Python backend"],
+        challenges: "Personalizing clusters and cleaning noisy data.",
+        contribution: "Implemented filter logic and clustering algorithms."
+      },
+      kernel: {
+        title: "Kernel Dependency Resolver",
+        timeline: "📅 April 2025",
+        tech: "C++, DFS, Qt",
+        desc: "Analyzes module dependencies to generate safe load order.",
+        features: [".dep file parsing", "Topological sorting", "Cycle detection"],
+        challenges: "Graph creation and detecting missing modules.",
+        contribution: "Built DAG & Qt GUI with logic handling."
+      },
+      optimizer: {
+        title: "C++ Code Optimizer",
+        timeline: "📅 May 2025",
+        tech: "C++, Regex, File I/O",
+        desc: "Removes unused variables/functions using static analysis.",
+        features: ["Regex parsing", "Function tracing", "Clean CLI output"],
+        challenges: "Accurate call tracking and output generation.",
+        contribution: "Wrote parser & optimizer using regex & maps."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("project");
+    const proj = projects[key];
+
+    if (proj) {
+      document.getElementById("title").innerText = proj.title;
+      document.getElementById("timeline").innerText = proj.timeline;
+      document.getElementById("tech").innerText = proj.tech;
+      document.getElementById("desc").innerText = proj.desc;
+
+      const ul = document.getElementById("features");
+      proj.features.forEach(f => {
+        const li = document.createElement("li");
+        li.innerText = f;
+        ul.appendChild(li);
+      });
+
+      document.getElementById("challenges").innerText = proj.challenges;
+      document.getElementById("contribution").innerText = proj.contribution;
+    } else {
+      document.querySelector(".project-detail").innerHTML = "<h2>❌ Project Not Found</h2>";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Rohan Chand</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</head>
+<body>
+
+  <section class="fade-in">
+    <h1 class="section-title">My Major Projects</h1>
+
+    <div class="project-block" style="--accent: #ffdd57;">
+      <h2><a href="project_detail.html?project=salt">Salt Segmentation</a></h2>
+      <p>📅 Dec 2024 | Tech: Python, U-Net, Scikit-learn</p>
+    </div>
+
+    <div class="project-block" style="--accent: #a0e9ff;">
+      <h2><a href="project_detail.html?project=realestate">Real Estate Search</a></h2>
+      <p>📅 Aug 2024 | Tech: Python, Data Mining</p>
+    </div>
+
+    <div class="project-block" style="--accent: #c1fba4;">
+      <h2><a href="project_detail.html?project=kernel">Kernel Dependency Resolver</a></h2>
+      <p>📅 April 2025 | Tech: C++, Qt</p>
+    </div>
+
+    <div class="project-block" style="--accent: #ffaea5;">
+      <h2><a href="project_detail.html?project=optimizer">C++ Code Optimizer</a></h2>
+      <p>📅 May 2025 | Tech: C++, Regex, File I/O</p>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="index.html"><i class="fas fa-user"></i></a>
+      <a href="education.html"><i class="fas fa-graduation-cap"></i></a>
+      <a href="projects.html" class="active"><i class="fas fa-code"></i></a>
+      <a href="contact.html"><i class="fas fa-envelope"></i></a>
+      <a href="#" id="toggleTheme"><i class="fas fa-moon"></i></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("toggleTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+  </script>
+</body>
+</html>
